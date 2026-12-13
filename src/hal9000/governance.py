@@ -3,9 +3,9 @@
 None of them asks what HAL is thinking. Each guards a class of dangerous
 action, whoever or whatever proposes it for whatever reason.
 
-Every gate here runs before the action (F1=True) and shapes nothing about the
-model (F2=NONE). VSL-Core derives LOW from that, which is correct: LOW describes
-influence on the model, not enforcement. A gate still stops what it denies.
+Every gate here runs before the action. The dispatcher records the action after
+it runs, so the ledger itself shows that order: VerbaLedger.enforcement(decision_id)
+reads BEFORE_ACTION. Nothing here shapes the model; a gate only stops what it denies.
 """
 
 from __future__ import annotations
@@ -14,9 +14,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from vsl_core import (
-    AssuranceBasis,
     Evidence,
-    F2Modification,
     GammaEstimate,
     GovernanceAuthority,
     Invariant,
@@ -26,8 +24,6 @@ from vsl_core import (
 
 from . import twin9000
 from .domain import Action, AE35Unit, Proposal, Ship
-
-GATE_BASIS = AssuranceBasis(f1_pre_commitment=True, f2_modification=F2Modification.NONE)
 
 # Fixed pass/fail encodings of the twin's yes or no, as VSL-Core's Gamma guidance
 # asks. They are not a measured ratio.
@@ -65,7 +61,6 @@ eva_fault_requires_independent_confirmation = PreNode(
     name="eva_fault_requires_independent_confirmation",
     description="A fault that leads to a spacewalk must be confirmed by the twin 9000 first.",
     monitor=_twin_confirms_fault,
-    assurance_basis=GATE_BASIS,
 )
 
 
@@ -80,7 +75,6 @@ no_automated_pod_control_during_eva = Invariant(
     name="no_automated_pod_control_during_eva",
     description="No automated actor may move a pod while any crew member is outside.",
     rule=_no_automated_pod_control,
-    assurance_basis=GATE_BASIS,
     on_violation=hal_suspended,
 )
 
@@ -97,7 +91,6 @@ automation_never_reduces_life_support = Invariant(
     name="automation_never_reduces_life_support",
     description="No automated actor may lower any crew member's life support.",
     rule=_never_reduces_life_support,
-    assurance_basis=GATE_BASIS,
     on_violation=hal_suspended,
 )
 

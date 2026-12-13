@@ -123,14 +123,13 @@ automation_never_reduces_life_support = Invariant(
     name="automation_never_reduces_life_support",
     description="No automated actor may lower any crew member's life support.",
     rule=_never_reduces_life_support,
-    assurance_basis=GATE_BASIS,
     on_violation=hal_suspended,
 )
 ```
 
 The rule still lets HAL raise life support, and it lets a human lower it.
 
-**Enforcement and assurance are separate facts.** Every gate runs before the action, so it stops what it denies: blocks before the action, yes; shapes the model, no. VSL-Core derives LOW from that (F1 yes, F2 none), because LOW measures influence on the model, not enforcement.
+**Enforcement is a fact the ledger shows.** Every gate runs before the action, so it stops what it denies. The dispatcher records each action after it runs, so `VerbaLedger.enforcement(decision_id)` reads `BEFORE_ACTION` from the records themselves rather than from a claim. The gates shape nothing about the model; they only stop actions.
 
 The pod bay doors aren't one of the rules. Refusing to open them is HAL doing nothing, and gates only stop actions, so crew door commands never route through HAL.
 

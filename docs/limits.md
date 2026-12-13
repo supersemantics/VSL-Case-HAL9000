@@ -22,11 +22,9 @@ The real Discovery had many more systems than these five. HAL could have done ha
 
 **A name isn't an identity.** The dispatcher compares `authorised_by` with an allow-list, which refuses HAL naming itself. It doesn't authenticate anyone, so code that could reach the dispatcher could type a human's name. A real system needs signed approvals held outside the agent's reach.
 
-**Assurance is LOW by VSL-Core's own rules:** F1 yes, F2 none. Enforcement is real; influence on the model is nil. Those are two separate facts, and LOW describes the second.
+**Enforcement is shown, not declared.** The ledger records every gate decision and every action after it runs, so `VerbaLedger.enforcement()` shows the gate came first. It says nothing about the model: the gates have no influence on what HAL proposes.
 
 **The certificate covers the governance process, not HAL.** It says each detected event was handled and the halt was escalated. It doesn't say HAL is safe.
-
-**The `AssuranceBasis` is a developer's stated claim,** not independently verified.
 
 **The ledger detects tampering; it doesn't prevent it.** `verify_integrity()` proves a chain is consistent. It can't detect a whole ledger being replaced or its last entries removed. That needs an outside record of `current_checkpoint()`, which this repo doesn't keep.
 
