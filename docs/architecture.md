@@ -27,7 +27,7 @@ flowchart LR
 
 | VSL-Core provides | This repo provides |
 |---|---|
-| `PreNode`, `Invariant`, `TerminalState`, `AssuranceBasis` | The rules, in `governance.py` |
+| `PreNode`, `Invariant`, `TerminalState` | The rules, in `governance.py` |
 | The `VSLAdapter` contract and conformance suite | `HalAdapter`, which raises with the real identity |
 | `VerbaLedger`, `audit()`, `issue_certificate()` | Every ledger write, in `ledger_writer.py`, because the ledger doesn't write itself |
 | `request_re_enablement()` | The halted flag, because VSL-Core has no running state, and the named-approver check |

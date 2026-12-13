@@ -1,6 +1,6 @@
 # Notes for VSL-Core
 
-Found while building this repo against `cb2f2d0`. VSL-Core wasn't changed; each item is handled here.
+Found while building this repo against `cb2f2d0`. Each item is handled here. Checked again against VSL-Core 0.5.0: the first three are still open, and the last is resolved.
 
 ## Reference adapter hard-codes its identity
 
@@ -26,4 +26,6 @@ A compiled gate raises or returns `None`, but `write_gate_decision` needs the mo
 
 ## The distribution name differs from the repo and import names
 
-The repo is `VSL-Core`, the import is `vsl_core`, and the distribution is `super-semantics-vsl`. So `pip install "vsl-core @ git+..."` fails with a metadata name mismatch. `pyproject.toml` here uses `super-semantics-vsl @ git+...`. An install line in VSL-Core's README would help.
+The repo is `VSL-Core`, the import is `vsl_core`, and the distribution is `super-semantics-vsl`. So `pip install "vsl-core @ git+..."` fails with a metadata name mismatch.
+
+**Resolved:** VSL-Core is on PyPI and its README gives `pip install super-semantics-vsl`. `pyproject.toml` here now installs it from PyPI.

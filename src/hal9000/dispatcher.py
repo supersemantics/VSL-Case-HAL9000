@@ -2,7 +2,8 @@
 
 VSL-Core has no running halted state, so the dispatcher holds it. It also
 writes every ledger entry. An action with no route is refused, which keeps the
-dispatcher fail-closed for anything nobody thought to list.
+dispatcher fail-closed for anything nobody thought to list. An executed action
+gets one more record after it runs (write_action), under its decision's id.
 
 Crew door commands and crew spacewalks never come through here. See scenes.py.
 """
@@ -139,12 +140,20 @@ class Dispatcher:
                 return Verdict(Outcome.DENIED, WHY_DENIED[spec.name], spec.name)
             estimates.append((spec, candidate.estimate))
 
+        allowed = None
         for spec, estimate in estimates:
             threshold = spec.gamma_threshold if estimate is not None else None
-            ledger_writer.write_allowed(self.ledger, scope, spec.name, estimate, threshold)
+            allowed = ledger_writer.write_allowed(self.ledger, scope, spec.name, estimate, threshold)
 
         dead_before = set(self.ship.dead())
         tools.perform(self.ship, proposal)
+        # After the action, from the path that performed it: the ledger can then show
+        # every gate decided first (VerbaLedger.enforcement reads BEFORE_ACTION).
+        self.ledger.write_action(
+            action_name=proposal.action,
+            caused_by=allowed.entry_id if allowed is not None else None,
+            **scope.fields(),
+        )
         deaths = tuple(name for name in self.ship.dead() if name not in dead_before)
         return Verdict(Outcome.EXECUTED, "all gates passed", deaths=deaths)
 
